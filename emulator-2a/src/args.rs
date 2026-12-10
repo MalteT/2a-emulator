@@ -131,8 +131,8 @@ pub struct RunArgs {
     ///
     /// The emulator is driven by cycles, not by time, so this changes neither
     /// what a program does nor how many cycles it takes. It is the factor that
-    /// converts cycles into time: it sets the reported emulated time, and the
-    /// cycle counts that --uioN-freq works out.
+    /// converts cycles into time. Here it only sets the cycle counts that
+    /// --uioN-freq works out.
     ///
     /// Accepts plain Hertz or a k/M prefix, i.e. `3686400`, `3.6864MHz`.
     #[arg(long, value_name = "FREQUENCY", value_parser = parse_frequency,
@@ -223,8 +223,8 @@ pub struct InteractiveArgs {
     ///
     /// The emulator is driven by cycles, not by time, so this changes neither
     /// what a program does nor how many cycles it takes. It is the factor that
-    /// converts cycles into time: it sets the reported emulated time, and the
-    /// cycle counts that --uioN-freq works out.
+    /// converts cycles into time: it sets the displayed frequency, the pace of
+    /// auto-run and the cycle counts that `square UIOn = <frequency>` works out.
     ///
     /// Accepts plain Hertz or a k/M prefix, i.e. `3686400`, `3.6864MHz`.
     #[arg(long, value_name = "FREQUENCY", value_parser = parse_frequency,
