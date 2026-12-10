@@ -1,0 +1,93 @@
+name: Release
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    name: build (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            asset: 2a-emulator-x86_64-pc-linux-gnu
+            exe: ""
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            asset: 2a-emulator-x86_64-pc-windows-msvc.exe
+            exe: .exe
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            asset: 2a-emulator-aarch64-apple-darwin
+            exe: ""
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            asset: 2a-emulator-x86_64-apple-darwin
+            exe: ""
+    steps:
+      - uses: actions/checkout@v4
+      # Installs the toolchain pinned in rust-toolchain.toml.
+      - run: rustup toolchain install
+      - run: rustup target add ${{ matrix.target }}
+      - run: cargo build --release --locked --package emulator-2a --target ${{ matrix.target }}
+      - name: Package
+        run: |
+          mkdir dist
+          cp "target/${{ matrix.target }}/release/2a-emulator${{ matrix.exe }}" "dist/${{ matrix.asset }}"
+          cd dist
+          if [ "$RUNNER_OS" = Windows ]; then
+            7z a "${{ matrix.asset }}.zip" "${{ matrix.asset }}"
+          else
+            zip --junk-paths "${{ matrix.asset }}.zip" "${{ matrix.asset }}"
+          fi
+          rm "${{ matrix.asset }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*.zip
+          if-no-files-found: error
+  publish:
+    name: publish
+    # A manual run only builds, so that the binaries can be tried out.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Check that the tag is the version of emulator-2a
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          manifest="$(grep --max-count=1 '^version' emulator-2a/Cargo.toml | cut --delimiter='"' --fields=2)"
+          test "$version" = "$manifest"
+      - name: Take the release notes from the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk --assign version="$version" '
+            /^## \[/ { in_section = index($0, "## [" version "]") == 1; next }
+            /^\[[^]]+\]: / { next }
+            in_section
+          ' CHANGELOG.md > notes.md
+          test -s notes.md
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip \
+            --title "Version ${GITHUB_REF_NAME#v}" \
+            --notes-file notes.md \
+            --verify-tag
