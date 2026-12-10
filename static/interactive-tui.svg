@@ -15,7 +15,14 @@
    height="242.71402mm"
    width="321.05554mm">
   <defs
-     id="defs2" />
+     id="defs2">
+    <style>
+      text, .ink { fill: #000000; }
+      @media (prefers-color-scheme: dark) {
+        text, .ink { fill: #ffffff; }
+      }
+    </style>
+  </defs>
   <sodipodi:namedview
      inkscape:window-maximized="1"
      inkscape:window-y="0"
