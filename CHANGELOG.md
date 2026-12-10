@@ -23,6 +23,25 @@ releases. Notes on how to read it:
 
 Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes yet.
 
+### Added
+
+- Minibus interrupts of the MR2DA2, in edge and level mode, from all seven sources. The UART still
+  raises no interrupt.
+- Interrupt timer interrupts. The timer counts every clock edge, also during memory wait states
+  and while the machine is halted.
+- Square wave generator for UIO1 to UIO3, starting low so that the first edge is a rising one:
+  - **CLI:** `run` accepts `--uioN-square CYCLES` and `--uioN-freq FREQUENCY`, which exclude each
+    other per pin.
+  - **CLI:** the TUI accepts `square UIOn = <cycles | frequency>`, where `0` stops the wave.
+    `set UIOn` and `unset UIOn` cancel a running wave.
+- **CLI:** configurable CPU clock, `--clock FREQUENCY` for `run` and `set CLOCK = ...` in the TUI.
+  It does not change what a program does. It sets the displayed frequency and the pace of auto-run
+  in the TUI, and the conversion from Hertz to cycles for the square waves. The default is
+  7.3728 MHz.
+- **Library:** `machine::DEFAULT_CLOCK_FREQUENCY`, `machine::half_period_for_frequency` and
+  `RunnerConfig::uio_squares`.
+- Test program `testing/programs/27-uio1-polling-counter.asm`.
+
 ### Changed
 
 - **Breaking (library):** `emulator-2a-lib` now uses `bitflags` 2. The flag types `DASR`, `DAISR`,
@@ -38,6 +57,21 @@ Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes
   tables in the `Cargo.toml` files, which asked for nightly, were removed.
 - The Nix flake was rewritten on `blueprint` with a `fenix` toolchain and builds the CLI with
   `buildRustPackage`. The `dream2nix` setup (`projects.toml`) is gone.
+- Level interrupts follow the level of their source and are sampled every cycle. Before, they
+  stayed asserted once they had been raised.
+- `RETI` also clears the timer and bus flags in the MISR, not only the key flags. As for the key
+  flags, the exact timing is a guess, see #34.
+- `cpu_reset` clears a pending level interrupt.
+- **Breaking (library):** `MISR::UART_INTERUPT_PENDING` is now `MISR::UART_INTERRUPT_PENDING`.
+
+### Fixed
+
+- Interrupt timer divisors: `div1` was written to `div2`, and the upper half of `div3` was shifted
+  by 7 instead of 8 bits.
+- **Library:** `Board::get_fan_period` returned 0 for every input.
+- **Library, assembler:** `.BYTE n` moved every following label by `n` bytes too far.
+- **Library, assembler:** labels and `.EQU` constants are matched case-insensitively by the
+  compiler, as they already were by the parser. Before, a mismatch caused a panic.
 
 ## [8.2.1] - 2022-06-26
 
