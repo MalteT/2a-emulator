@@ -72,6 +72,7 @@ Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes
 - **Library, assembler:** `.BYTE n` moved every following label by `n` bytes too far.
 - **Library, assembler:** labels and `.EQU` constants are matched case-insensitively by the
   compiler, as they already were by the parser. Before, a mismatch caused a panic.
+- **CLI:** the panic message for an unreadable logfile had a typo.
 
 ## [8.2.1] - 2022-06-26
 
