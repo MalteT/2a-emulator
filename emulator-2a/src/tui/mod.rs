@@ -74,7 +74,7 @@ pub struct Tui {
 impl Tui {
     /// Creates a new Tui and shows it.
     pub fn new(args: &InteractiveArgs) -> Result<Self, Error> {
-        let (machine, program_display_state) = if let Some(path) = args.program.as_ref() {
+        let (mut machine, program_display_state) = if let Some(path) = args.program.as_ref() {
             let program = helpers::read_asm_file(&path)?;
             let bytecode = Translator::compile(&program);
             (
@@ -84,6 +84,7 @@ impl Tui {
         } else {
             (MachineState::new(&args.init), ProgramDisplayState::empty())
         };
+        machine.set_clock_frequency(args.clock);
         let events = Events::new();
         let input_field = InputState::new();
         let keybinding_state = KeybindingHelpState::init();
