@@ -34,10 +34,10 @@ Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes
     other per pin.
   - **CLI:** the TUI accepts `square UIOn = <cycles | frequency>`, where `0` stops the wave.
     `set UIOn` and `unset UIOn` cancel a running wave.
-- **CLI:** configurable CPU clock, `--clock FREQUENCY` for `run` and `set CLOCK = ...` in the TUI.
-  It does not change what a program does. It sets the displayed frequency and the pace of auto-run
-  in the TUI, and the conversion from Hertz to cycles for the square waves. The default is
-  7.3728 MHz.
+- **CLI:** configurable CPU clock, `--clock FREQUENCY` for `run` and `interactive` and
+  `set CLOCK = ...` in the TUI. It does not change what a program does. It sets the displayed
+  frequency and the pace of auto-run in the TUI, and the conversion from Hertz to cycles for the
+  square waves. The default is 7.3728 MHz.
 - **Library:** `machine::DEFAULT_CLOCK_FREQUENCY`, `machine::half_period_for_frequency` and
   `RunnerConfig::uio_squares`.
 - Test program `testing/programs/27-uio1-polling-counter.asm`.
@@ -73,6 +73,8 @@ Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes
 - **Library, assembler:** labels and `.EQU` constants are matched case-insensitively by the
   compiler, as they already were by the parser. Before, a mismatch caused a panic.
 - **CLI:** the panic message for an unreadable logfile had a typo.
+- **CLI:** square waves started with `square` keep their own phase. Starting a second wave no
+  longer shifts the first.
 
 ## [8.2.1] - 2022-06-26
 
