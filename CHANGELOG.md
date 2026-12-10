@@ -21,7 +21,9 @@ releases. Notes on how to read it:
 
 ## [Unreleased]
 
-Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes yet.
+## [8.3.0] - 2026-12-10
+
+`emulator-2a-lib` 0.4.0. Covers everything after 8.2.1 / lib 0.3.4.
 
 ### Added
 
@@ -396,7 +398,8 @@ First release, from the development history of 0.1.0 to 0.23.1 (2019-04 to 2019-
 - Fan frequency calculation (#35), hangups when `asm_step` is active (#39), and the output of
   `--check` and of test results (#36, #38).
 
-[Unreleased]: https://github.com/MalteT/2a-emulator/compare/v8.2.0...main
+[Unreleased]: https://github.com/MalteT/2a-emulator/compare/v8.3.0...main
+[8.3.0]: https://github.com/MalteT/2a-emulator/compare/v8.2.0...v8.3.0
 [8.2.0]: https://github.com/MalteT/2a-emulator/compare/v8.1.1...v8.2.0
 [8.1.1]: https://github.com/MalteT/2a-emulator/compare/v8.0.1...v8.1.1
 [8.0.1]: https://github.com/MalteT/2a-emulator/compare/v7.0.1...v8.0.1
