@@ -10,7 +10,7 @@ use std::ops::Deref;
 ///
 /// Frontends let the user override it, so prefer taking the clock as a
 /// parameter over reaching for this constant.
-pub const DEFAULT_CLOCK_FREQUENCY: f64 = 7_372_800.0;
+pub const DEFAULT_CLOCK_FREQUENCY: f64 = 3_686_400.0;
 
 /// The half-period, in clock cycles, of a square wave of `frequency` Hertz on
 /// a machine clocked at `clock_frequency` Hertz.
@@ -19,14 +19,14 @@ pub const DEFAULT_CLOCK_FREQUENCY: f64 = 7_372_800.0;
 ///
 /// ```
 /// # use emulator_2a_lib::machine::{half_period_for_frequency, DEFAULT_CLOCK_FREQUENCY};
-/// // The machine runs at 7.3728 MHz by default.
-/// assert_eq!(DEFAULT_CLOCK_FREQUENCY, 7_372_800.0);
-/// // At that clock, 1 kHz needs 3686 cycles at each level.
-/// assert_eq!(half_period_for_frequency(DEFAULT_CLOCK_FREQUENCY, 1_000.0), 3686);
-/// // Halve the clock and the same wave needs half as many cycles.
-/// assert_eq!(half_period_for_frequency(3_686_400.0, 1_000.0), 1843);
+/// // The machine runs at 3.6864 MHz by default.
+/// assert_eq!(DEFAULT_CLOCK_FREQUENCY, 3_686_400.0);
+/// // At that clock, 1 kHz needs 1843 cycles at each level.
+/// assert_eq!(half_period_for_frequency(DEFAULT_CLOCK_FREQUENCY, 1_000.0), 1843);
+/// // Double the clock and the same wave needs twice as many cycles.
+/// assert_eq!(half_period_for_frequency(7_372_800.0, 1_000.0), 3686);
 /// // The fastest representable wave is half the clock.
-/// assert_eq!(half_period_for_frequency(DEFAULT_CLOCK_FREQUENCY, 3_686_400.0), 1);
+/// assert_eq!(half_period_for_frequency(DEFAULT_CLOCK_FREQUENCY, 1_843_200.0), 1);
 /// // Nonsense arguments mean "no wave".
 /// assert_eq!(half_period_for_frequency(DEFAULT_CLOCK_FREQUENCY, 0.0), 0);
 /// assert_eq!(half_period_for_frequency(0.0, 1_000.0), 0);

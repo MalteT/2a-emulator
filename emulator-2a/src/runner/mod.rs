@@ -152,14 +152,14 @@ mod tests {
             uio1_freq: Some(1_000.0),
             uio2_freq: None,
             uio3_freq: None,
-            clock: 7_372_800.0,
+            clock: 3_686_400.0,
             verify: None,
         };
-        // 7372800 / (2 * 1000)
-        assert_eq!(args.uio_squares()[0], Some(3686));
-        // Halving the clock halves the cycle count for the same wave.
-        args.clock = 3_686_400.0;
+        // 3686400 / (2 * 1000)
         assert_eq!(args.uio_squares()[0], Some(1843));
+        // Doubling the clock doubles the cycle count for the same wave.
+        args.clock = 7_372_800.0;
+        assert_eq!(args.uio_squares()[0], Some(3686));
         // An explicit cycle count is not affected by the clock at all.
         args.uio1_square = Some(500);
         assert_eq!(args.uio_squares()[0], Some(500));

@@ -90,8 +90,8 @@ pub struct RunArgs {
     ///
     /// An alternative to --uio1-square that takes a frequency instead of a
     /// cycle count. Accepts plain Hertz or a k/M prefix, i.e. `1000`, `1kHz`,
-    /// `36.9kHz` or `1.5MHz`. The machine is clocked at 7.3728 MHz, so the
-    /// fastest wave it can carry is 3.6864 MHz.
+    /// `36.9kHz` or `1.5MHz`. The machine is clocked at 3.6864 MHz, so the
+    /// fastest wave it can carry is 1.8432 MHz.
     #[arg(long = "uio1-freq", value_name = "FREQUENCY",
           conflicts_with = "uio1_square", value_parser = parse_frequency)]
     pub uio1_freq: Option<f64>,
@@ -104,8 +104,8 @@ pub struct RunArgs {
     ///
     /// An alternative to --uio2-square that takes a frequency instead of a
     /// cycle count. Accepts plain Hertz or a k/M prefix, i.e. `1000`, `1kHz`,
-    /// `36.9kHz` or `1.5MHz`. The machine is clocked at 7.3728 MHz, so the
-    /// fastest wave it can carry is 3.6864 MHz.
+    /// `36.9kHz` or `1.5MHz`. The machine is clocked at 3.6864 MHz, so the
+    /// fastest wave it can carry is 1.8432 MHz.
     ///
     /// See --uio1-freq for more.
     #[arg(long = "uio2-freq", value_name = "FREQUENCY",
@@ -120,8 +120,8 @@ pub struct RunArgs {
     ///
     /// An alternative to --uio3-square that takes a frequency instead of a
     /// cycle count. Accepts plain Hertz or a k/M prefix, i.e. `1000`, `1kHz`,
-    /// `36.9kHz` or `1.5MHz`. The machine is clocked at 7.3728 MHz, so the
-    /// fastest wave it can carry is 3.6864 MHz.
+    /// `36.9kHz` or `1.5MHz`. The machine is clocked at 3.6864 MHz, so the
+    /// fastest wave it can carry is 1.8432 MHz.
     ///
     /// See --uio1-freq for more.
     #[arg(long = "uio3-freq", value_name = "FREQUENCY",

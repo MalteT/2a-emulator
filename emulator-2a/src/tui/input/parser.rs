@@ -398,8 +398,8 @@ mod tests {
             Ok(("", SetClock(3_686_400.0)))
         );
         assert_eq!(parse("set clock = 1000"), Ok(("", SetClock(1000.0))));
-        assert_eq!(Frequency(1000.0).half_period(7_372_800.0), 3686);
-        assert_eq!(Cycles(250).half_period(7_372_800.0), 250);
+        assert_eq!(Frequency(1000.0).half_period(3_686_400.0), 1843);
+        assert_eq!(Cycles(250).half_period(3_686_400.0), 250);
         assert!(parse("square UIO4 = 1").is_err());
         assert!(parse("square UIO1").is_err());
         assert_eq!(parse(" show memory"), Ok(("", Show(Part::Memory))));

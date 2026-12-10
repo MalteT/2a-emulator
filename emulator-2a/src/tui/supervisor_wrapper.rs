@@ -533,11 +533,11 @@ mod tests {
             emulator_2a_lib::machine::DEFAULT_CLOCK_FREQUENCY
         );
         let amount = crate::tui::input::WaveAmount::Frequency(1_000.0);
-        // 7372800 / (2 * 1000)
-        assert_eq!(amount.half_period(machine.clock_frequency()), 3686);
-        // Halving the clock halves the cycle count for the same wave.
-        machine.set_clock_frequency(3_686_400.0);
+        // 3686400 / (2 * 1000)
         assert_eq!(amount.half_period(machine.clock_frequency()), 1843);
+        // Doubling the clock doubles the cycle count for the same wave.
+        machine.set_clock_frequency(7_372_800.0);
+        assert_eq!(amount.half_period(machine.clock_frequency()), 3686);
         // A cycle count is not affected by the clock at all.
         let amount = crate::tui::input::WaveAmount::Cycles(250);
         assert_eq!(amount.half_period(machine.clock_frequency()), 250);
