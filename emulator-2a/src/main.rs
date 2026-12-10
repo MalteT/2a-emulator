@@ -360,7 +360,7 @@ fn run_interactive_session(args: &args::InteractiveArgs, logfile: &Path) -> Resu
     scopeguard::defer! {
         // If stderr is a tty, then we still owe the user his logs
         if std::io::stderr().is_terminal() {
-            let logs = fs::read_to_string(logfile).expect("Failed to rea logfile for outputting");
+            let logs = fs::read_to_string(logfile).expect("Failed to read logfile for outputting");
             eprintln!("{}", logs);
         }
     }
