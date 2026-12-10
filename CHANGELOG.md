@@ -4,12 +4,15 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
 
-This changelog was assembled from the git history; the repository has no tags. Notes on how to
-read it:
+This changelog was assembled from the git history and checked against the tags and the GitHub
+releases. Notes on how to read it:
 
 - A release is a version of the `emulator-2a` crate (the CLI/TUI) as set in its `Cargo.toml`. Its
-  date is the date of the commit that set that version. The matching `emulator-2a-lib` version is
-  given where the library has been a separate crate (since 2021-01-28).
+  date is the date of its GitHub release if it has one (3.0.6, 5.0.0, 6.1.0, 7.0.1, 8.0.1, 8.1.1
+  and 8.2.0 do), otherwise the date of the commit that set that version. Some versions are tagged
+  on another commit than the one that set the version; this is noted under the version. The
+  matching `emulator-2a-lib` version is given where the library has been a separate crate (since
+  2021-01-28).
 - Before the repository was split into two crates (2021-01-28), the library was a module of the
   single `2a-emulator` package. Library entries before that describe that module.
 - Many versions before 7.0.0 were bumped on almost every commit. Where several consecutive
@@ -46,7 +49,7 @@ Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes
 - Nix packaging: the flake was simplified, its input pinned to the stable nixpkgs branch, and a
   Cachix workflow was added to CI.
 
-## [8.2.0] - 2021-07-02
+## [8.2.0] - 2021-08-25
 
 ### Added
 
@@ -87,7 +90,7 @@ Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes
 - **CLI:** building without the `interactive-tui` feature failed because of an import of an
   optional dependency.
 
-## [8.1.1] - 2021-04-08
+## [8.1.1] - 2021-04-09
 
 `emulator-2a-lib` 0.3.1.
 
@@ -195,6 +198,7 @@ Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes
 - **Library:** a runner (`emulator_2a_lib::runner`) that emulates a program for a number of cycles
   and checks expectations, including key interrupts. The CLI's `run` command now uses it.
 - **Library:** a usage example for `Machine`, and benchmarks.
+- **Library:** an optional, experimental `wasm` feature, which pulls in `wasm-bindgen`.
 
 ### Changed
 
@@ -212,6 +216,10 @@ Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes
 
 ## [7.0.0] - 2021-01-14
 
+The tag `v7.0.0` (2021-01-28) is on the repository restructure that is listed under 7.0.1, so the
+tagged tree already has both crates. There is no GitHub release for 7.0.0; it was released as part
+of 7.0.1.
+
 ### Changed
 
 - **Breaking (library):** stack size handling was reworked. `Machine::load` loads a `ByteCode` and
@@ -226,7 +234,10 @@ Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes
 - CI that runs the tests, and programs under `testing/programs` that verify the stack size
   supervision.
 
-## [6.1.0] - 2020-08-16
+## [6.1.0] - 2020-12-10
+
+Released as `v6.1.0` together with 5.0.1 and 6.0.0, which were not released on their own. 5.0.1
+was set on 2020-07-07, 6.0.0 and 6.1.0 on 2020-08-16.
 
 ### Changed
 
@@ -310,7 +321,9 @@ Covers 3.0.9 to 3.1.0.
 
 ## [3.0.8] - 2020-02-07
 
-Covers 2.0.0 to 3.0.8.
+Covers 2.0.0 to 3.0.8. The tag and GitHub release `v3.0.6` (2020-01-29) lies in this range. Its
+notes name a stable and tested release with a dynamic help menu, rudimentary completion in the TUI
+and a simple testing environment.
 
 ### Changed
 
@@ -342,3 +355,13 @@ First release, from the development history of 0.1.0 to 0.23.1 (2019-04 to 2019-
 - `.ORG` with a label is not allowed anymore (#13), and other `.ORG` fixes.
 - Fan frequency calculation (#35), hangups when `asm_step` is active (#39), and the output of
   `--check` and of test results (#36, #38).
+
+[Unreleased]: https://github.com/MalteT/2a-emulator/compare/v8.2.0...main
+[8.2.0]: https://github.com/MalteT/2a-emulator/compare/v8.1.1...v8.2.0
+[8.1.1]: https://github.com/MalteT/2a-emulator/compare/v8.0.1...v8.1.1
+[8.0.1]: https://github.com/MalteT/2a-emulator/compare/v7.0.1...v8.0.1
+[7.0.1]: https://github.com/MalteT/2a-emulator/compare/v7.0.0...v7.0.1
+[7.0.0]: https://github.com/MalteT/2a-emulator/compare/v6.1.0...v7.0.0
+[6.1.0]: https://github.com/MalteT/2a-emulator/compare/v5.0.0...v6.1.0
+[5.0.0]: https://github.com/MalteT/2a-emulator/compare/v3.0.6...v5.0.0
+[1.0.0]: https://github.com/MalteT/2a-emulator/releases/tag/v1.0.0
