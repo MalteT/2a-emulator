@@ -76,9 +76,6 @@ pub struct RunExpectations {
 }
 
 impl<'a> RunnerConfig<'a> {
-    /// Execute the runner.
-    ///
-    /// This executes the runner and checks all verifications.
     /// Drive the configured square waves onto UIO1..UIO3 for `cycle`.
     fn drive_square_waves(&self, machine: &mut Machine, cycle: usize) {
         for (index, half_period) in self.uio_squares.iter().enumerate() {
@@ -97,6 +94,9 @@ impl<'a> RunnerConfig<'a> {
         }
     }
 
+    /// Execute the runner.
+    ///
+    /// This executes the runner and checks all verifications.
     pub fn run(&self) -> Result<RunResults, ParserError> {
         // Prepare the machine
         let parsed = AsmParser::parse(self.program)?;
