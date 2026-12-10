@@ -3,6 +3,10 @@ on:
   push:
     tags:
       - "v*"
+  # Changing this file builds the binaries, so that it can be tried out in a pull request.
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
   workflow_dispatch:
 permissions:
   contents: read
