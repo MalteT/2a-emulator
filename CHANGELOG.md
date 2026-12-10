@@ -37,7 +37,7 @@ Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes
 - **CLI:** configurable CPU clock, `--clock FREQUENCY` for `run` and `interactive` and
   `set CLOCK = ...` in the TUI. It does not change what a program does. It sets the displayed
   frequency and the pace of auto-run in the TUI, and the conversion from Hertz to cycles for the
-  square waves. The default is 7.3728 MHz.
+  square waves. The default is 3.6864 MHz.
 - **Library:** `machine::DEFAULT_CLOCK_FREQUENCY`, `machine::half_period_for_frequency` and
   `RunnerConfig::uio_squares`.
 - Test program `testing/programs/27-uio1-polling-counter.asm`.
@@ -73,6 +73,9 @@ Everything after 8.2.1 / lib 0.3.4. No version has been bumped for these changes
 - **Library, assembler:** labels and `.EQU` constants are matched case-insensitively by the
   compiler, as they already were by the parser. Before, a mismatch caused a panic.
 - **CLI:** the panic message for an unreadable logfile had a typo.
+- **CLI:** the TUI took the crystal frequency of 7.3728 MHz for the CPU clock. It displayed twice
+  the real frequency and auto-run ran twice as fast as the real machine. The clock is 3.6864 MHz,
+  as measured on the hardware (#57).
 - **CLI:** square waves started with `square` keep their own phase. Starting a second wave no
   longer shifts the first.
 
