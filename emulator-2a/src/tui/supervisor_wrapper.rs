@@ -72,8 +72,8 @@ pub struct MachineState {
     /// Half-period, in clock cycles, of a square wave driven onto UIO1..UIO3.
     /// `None` leaves the pin under manual control.
     uio_squares: [Option<usize>; 3],
-    /// Clock cycles counted since a square wave was last (re)configured.
-    uio_square_cycle: usize,
+    /// Clock cycles counted since the square wave of each pin was last (re)configured.
+    uio_square_cycles: [usize; 3],
     /// The clock frequency of the emulated machine, in Hertz.
     clock_frequency: f64,
     /// Currenly active program.
@@ -102,7 +102,7 @@ impl MachineState {
             draw_counter: 0,
             auto_run_mode: false,
             uio_squares: [None; 3],
-            uio_square_cycle: 0,
+            uio_square_cycles: [0; 3],
             clock_frequency: emulator_2a_lib::machine::DEFAULT_CLOCK_FREQUENCY,
             program: None,
         }
@@ -123,7 +123,7 @@ impl MachineState {
             draw_counter: 0,
             auto_run_mode: false,
             uio_squares: [None; 3],
-            uio_square_cycle: 0,
+            uio_square_cycles: [0; 3],
             clock_frequency: emulator_2a_lib::machine::DEFAULT_CLOCK_FREQUENCY,
             program: Some(path.into()),
         }
@@ -162,7 +162,7 @@ impl MachineState {
             } else {
                 Some(half_period)
             };
-            self.uio_square_cycle = 0;
+            self.uio_square_cycles[pin as usize - 1] = 0;
         }
     }
 
@@ -189,7 +189,7 @@ impl MachineState {
                 None => continue,
             };
             // Start low, so the first edge a program sees is a rising one.
-            let level = (self.uio_square_cycle / half_period) % 2 == 1;
+            let level = (self.uio_square_cycles[index] / half_period) % 2 == 1;
             match index {
                 0 => self.machine.set_universal_input_output1(level),
                 1 => self.machine.set_universal_input_output2(level),
@@ -197,7 +197,9 @@ impl MachineState {
                 _ => unreachable!("there are only three UIO pins"),
             }
         }
-        self.uio_square_cycle = self.uio_square_cycle.wrapping_add(1);
+        for cycle in self.uio_square_cycles.iter_mut() {
+            *cycle = cycle.wrapping_add(1);
+        }
         self.machine.trigger_key_clock();
     }
 
@@ -511,6 +513,16 @@ mod tests {
         assert_eq!(levels.0, "00110011");
         assert_eq!(levels.1, "00001111");
         assert_eq!(levels.2, "00000000");
+    }
+
+    #[test]
+    fn starting_a_second_wave_does_not_shift_the_phase_of_the_first() {
+        let mut machine = idle_machine();
+        machine.set_uio_square(1, 4);
+        assert_eq!(sample(&mut machine, DASR::UIO_1, 6), "000011");
+        machine.set_uio_square(2, 4);
+        // UIO1 carries on in the middle of its high phase.
+        assert_eq!(sample(&mut machine, DASR::UIO_1, 6), "110000");
     }
 
     #[test]
