@@ -68,7 +68,7 @@ pub struct RunArgs {
     ///
     /// This is the _maximum_ number of clock cycles the program will
     /// run for. Emulation may be aborted before the limit is reached,
-    /// i.e. if the machine halts.
+    /// i.e. if the machine halts and no reset is left to be executed.
     #[arg(value_name = "CYCLES")]
     pub cycles: usize,
     /// Executes a cpu reset before this cycle is executed. Can be issued multiple times.

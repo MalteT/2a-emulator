@@ -21,6 +21,11 @@ releases. Notes on how to read it:
 
 ## [Unreleased]
 
+### Fixed
+
+- **CLI, library:** the runner stopped as soon as the machine halted, even if a reset was still to
+  come. It now goes on until the last reset within the cycle limit has been executed (#47).
+
 ## [8.3.0] - 2026-12-10
 
 `emulator-2a-lib` 0.4.0. Covers everything after 8.2.1 / lib 0.3.4.
