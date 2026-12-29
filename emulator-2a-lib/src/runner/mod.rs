@@ -94,6 +94,13 @@ impl<'a> RunnerConfig<'a> {
         }
     }
 
+    /// Is there still a reset to be executed, starting with `cycle`?
+    fn is_reset_pending(&self, cycle: usize) -> bool {
+        self.resets
+            .iter()
+            .any(|reset| (cycle..self.max_cycles).contains(reset))
+    }
+
     /// Execute the runner.
     ///
     /// This executes the runner and checks all verifications.
@@ -118,8 +125,8 @@ impl<'a> RunnerConfig<'a> {
             // Trigger the next cycle
             machine.trigger_key_clock();
             emulated_cycles += 1;
-            // Bail if possible
-            if machine.state() != State::Running {
+            // Bail if possible, only a reset can revive a halted machine
+            if machine.state() != State::Running && !self.is_reset_pending(emulated_cycles) {
                 break;
             }
         }
@@ -233,6 +240,46 @@ mod tests {
             .build()
             .unwrap();
         expectations.verify(&res).expect("Verification failed");
+    }
+
+    #[test]
+    fn runner_waits_for_resets_after_a_halt() {
+        // The RAM survives a reset, so this counts how often the program was started
+        let program = r#"#! mrasm
+                LD R0, (0xE0)
+                INC R0
+                ST (0xE0), R0
+                ST (0xFF), R0
+                STOP
+        "#;
+        let config = RunnerConfigBuilder::default()
+            .with_max_cycles(10_000)
+            .with_resets([1_000, 2_000])
+            .with_program(program)
+            .build()
+            .unwrap();
+        let res = config.run().expect("Parsing failed");
+        let expectations = RunExpectationsBuilder::default()
+            .expect_state(State::Stopped)
+            .expect_output_ff(3)
+            .build()
+            .unwrap();
+        expectations.verify(&res).expect("Verification failed");
+        // Nothing can happen after the last reset
+        assert!(res.emulated_cycles > 2_000 && res.emulated_cycles < 3_000);
+    }
+
+    #[test]
+    fn runner_exits_early_if_the_reset_is_out_of_reach() {
+        let config = RunnerConfigBuilder::default()
+            .with_max_cycles(1_000)
+            .with_resets([1_000])
+            .with_program("#! mrasm\nSTOP")
+            .build()
+            .unwrap();
+        let res = config.run().expect("Parsing failed");
+        assert_eq!(res.machine.state(), State::Stopped);
+        assert!(res.emulated_cycles < 100);
     }
 
     #[test]
